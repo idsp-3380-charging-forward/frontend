@@ -1,8 +1,6 @@
 "use client";
 
 import Link from 'next/link';
-// import { fetchPage } from '../api/services/pages';
-// import { WP_SLUGS } from '../constants/routes';
 import {
   ArrowForward as ArrowForwardIcon,
   CalculateOutlined as CalculateOutlinedIcon,
@@ -17,27 +15,6 @@ import { Box, Button, Card, CardContent, Container, Stack, Typography } from '@m
 import ChatbotLauncher from '../components/features/chatbot/ChatbotLauncher';
 
 export default function Home() {
-  /*
-  try {
-    const pageData = await fetchPage(WP_SLUGS.HOME);
-
-    if (!pageData) return <div>No content found</div>;
-
-    return (
-      <>
-        <main>
-          <h1>{pageData.title?.rendered}</h1>
-          <article dangerouslySetInnerHTML={{ __html: pageData.content?.rendered }} />
-        </main>
-
-        <ChatbotLauncher />
-      </>
-    );
-  } catch (error) {
-    return <div>Error: {error.message}</div>;
-  }
-  */
-
   return (
     <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: 10 }}>
       {/* Hero Section */}
