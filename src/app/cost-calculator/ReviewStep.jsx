@@ -47,23 +47,63 @@ export default function ReviewStep({
     }
 
     const reviewItems = [
-        { label: "Vehicle", value: vehicleObj.label, step: 1 },
-        { label: "Fuel types", value: `${firstFuelLabel} vs ${secondFuelLabel.toLowerCase()}`, step: 2 },
-        { label: "Province / territory", value: provinceName, step: 3 },
-        { label: "Ownership period", value: `${formData.ownershipYears} years`, step: 3 },
-        { label: "Annual driving", value: `${Number(formData.annualKm).toLocaleString("en-CA")} km`, step: 3 },
-        { label: "Highway driving", value: `${formData.highwayPct}%`, step: 3 },
-        { label: "Electricity rate", value: `${formData.electricityRate} cents/kWh`, step: 4 },
-        { label: "Gasoline price", value: `$${Number(formData.gasPrice).toFixed(3)} / L`, step: 4 },
+        {
+            label: "Vehicle",
+            value: vehicleObj.label,
+            step: 1,
+            showEdit: true
+        },
+        {
+            label: "Fuel types",
+            value: `${firstFuelLabel} vs ${secondFuelLabel.toLowerCase()}`,
+            step: 2,
+            showEdit: true
+        },
+        {
+            label: "Province / territory",
+            value: provinceName,
+            step: 3,
+            showEdit: false
+        },
+        {
+            label: "Ownership period",
+            value: `${formData.ownershipYears} years`,
+            step: 3,
+            showEdit: false
+        },
+        {
+            label: "Annual driving",
+            value: `${Number(formData.annualKm).toLocaleString("en-CA")} km`,
+            step: 3,
+            showEdit: true
+        },
+        {
+            label: "Highway driving",
+            value: `${formData.highwayPct}%`,
+            step: 3,
+            showEdit: false
+        },
+        {
+            label: "Electricity rate",
+            value: `${formData.electricityRate} cents/kWh`,
+            step: 4,
+            showEdit: false
+        },
+        {
+            label: "Gasoline price",
+            value: `$${Number(formData.gasPrice).toFixed(3)} / L`,
+            step: 4,
+            showEdit: true
+        },
     ];
 
     return (
         <Box>
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
-                Review your comparison
+            <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ color: '#1b4332' }}>
+                <strong>Review your comparison</strong>
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-                Check the inputs before comparing costs.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 4, color: '#1b4332' }}>
+                Check the inputs <strong>before comparing costs.</strong>
             </Typography>
 
             <Box
@@ -74,57 +114,211 @@ export default function ReviewStep({
                     mb: 4,
                 }}
             >
-                {reviewItems.map((item, idx) => (
-                    <Box
-                        key={item.label}
+                {/* Vehicle */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        py: 0.75,
+                        borderBottom: "1px solid rgba(27, 67, 50, 0.18)"
+                    }}
+                >
+                    <Box>
+                        <Typography variant="caption" sx={{ color: "#37474f", display: "block" }}>
+                            Vehicle
+                        </Typography>
+
+                        <Typography
+                            fontWeight="bold"
+                            sx={{ color: "#0f2f2e", fontSize: { xs: "0.95rem", md: "1.05rem" } }}
+                        >
+                            {vehicleObj.label}
+                        </Typography>
+                    </Box>
+
+                    <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleGoTo(1)}
                         sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            py: 1.5,
-                            borderBottom: idx < reviewItems.length - 1 ? "1px solid rgba(0, 0, 0, 0.1)" : "none",
+                            color: "#0d5c58",
+                            textTransform: "none",
+                            fontWeight: "bold"
                         }}
                     >
-                        <Box>
-                            <Typography variant="caption" sx={{ color: "#37474f", display: "block" }}>
-                                {item.label}
-                            </Typography>
-                            <Typography fontWeight="bold" sx={{ color: "#0f2f2e", fontSize: { xs: "0.95rem", md: "1.05rem" } }}>
-                                {item.value}
-                            </Typography>
-                        </Box>
+                        Edit
+                    </Button>
+                </Box>
 
-                        <Button
-                            variant="text"
-                            size="small"
-                            onClick={() => handleGoTo(item.step)}
-                            sx={{
-                                color: "#0d5c58",
-                                textTransform: "none",
-                                fontWeight: "bold",
-                                "&:hover": { textDecoration: "underline", bgcolor: "transparent" },
-                            }}
+                {/* Fuel types */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        py: 0.75,
+                        borderBottom: "1px solid rgba(27, 67, 50, 0.18)"
+                    }}
+                >
+                    <Box>
+                        <Typography variant="caption" sx={{ color: "#37474f", display: "block" }}>
+                            Fuel types
+                        </Typography>
+
+                        <Typography
+                            fontWeight="bold"
+                            sx={{ color: "#0f2f2e", fontSize: { xs: "0.95rem", md: "1.05rem" } }}
                         >
-                            Edit
-                        </Button>
+                            {firstFuelLabel} vs {secondFuelLabel.toLowerCase()}
+                        </Typography>
                     </Box>
-                ))}
+
+                    <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleGoTo(2)}
+                        sx={{
+                            color: "#0d5c58",
+                            textTransform: "none",
+                            fontWeight: "bold"
+                        }}
+                    >
+                        Edit
+                    </Button>
+                </Box>
+
+                {/* Driving profile group */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        py: 0.75,
+                        borderBottom: "1px solid rgba(27, 67, 50, 0.18)"
+                    }}
+                >
+                    <Box sx={{ flex: 1 }}>
+                        <Typography variant="caption" sx={{ color: "#37474f", display: "block" }}>
+                            Province / territory
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                            {provinceName}
+                        </Typography>
+
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "#37474f", display: "block", mt: 1.25 }}
+                        >
+                            Ownership period
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                            {formData.ownershipYears} years
+                        </Typography>
+
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "#37474f", display: "block", mt: 1.25 }}
+                        >
+                            Annual driving
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                        {Number(formData.annualKm).toLocaleString("en-CA")} km
+                        </Typography>
+
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "#37474f", display: "block", mt: 1.25 }}
+                        >
+                            Highway driving
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                        {formData.highwayPct}%
+                        </Typography>
+                    </Box>
+
+                    <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleGoTo(3)}
+                        sx={{
+                            color: "#0d5c58",
+                            textTransform: "none",
+                            fontWeight: "bold",
+                            alignSelf: "center"
+                        }}
+                    >
+                        Edit
+                    </Button>
+                </Box>
+
+                {/* Energy prices group */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        py: 0.75
+                    }}
+                >
+                    <Box sx={{ flex: 1 }}>
+                        <Typography variant="caption" sx={{ color: "#37474f", display: "block" }}>
+                            Electricity rate
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                        {formData.electricityRate} cents/kWh
+                        </Typography>
+
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "#37474f", display: "block", mt: 1.25 }}
+                        >
+                            Gasoline price
+                        </Typography>
+
+                        <Typography fontWeight="bold" sx={{ color: "#0f2f2e" }}>
+                        ${Number(formData.gasPrice).toFixed(3)} / L
+                        </Typography>
+                    </Box>
+
+                    <Button
+                        variant="text"
+                        size="small"
+                        onClick={() => handleGoTo(4)}
+                        sx={{
+                            color: "#0d5c58",
+                            textTransform: "none",
+                            fontWeight: "bold",
+                            alignSelf: "center"
+                        }}
+                    >
+                        Edit
+                    </Button>
+                </Box>
             </Box>
 
-            <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 2, alignItems: "center", mb: 3 }}>
+            <Box sx={{   display: "flex", flexDirection: "column", gap: 2, width: "100%", mx: "auto", mb: 2 }}>
                 <Button
-                    variant="contained"
+                    variant="text"
                     onClick={onEdit}
                     sx={{
-                        width: { xs: "100%", md: "auto" },
-                        bgcolor: "#b0bec5",
-                        color: "#263238",
-                        "&:hover": { bgcolor: "#90a4ae" },
-                        py: 1.5,
-                        px: 3,
+                        width: "100%",
+                        color: "#177574",
+                        justifyContent: "flex-start",
                         textTransform: "none",
                         fontWeight: "bold",
+                        px: 1,
+                        py: 1,
                         boxShadow: "none",
+                        "&:hover": {
+                            bgcolor: "transparent",
+                            textDecoration: "underline"
+                        }
                     }}
                 >
                     ← Edit comparison inputs
@@ -134,16 +328,24 @@ export default function ReviewStep({
                     variant="contained"
                     onClick={onShowResults}
                     sx={{
-                        width: { xs: "100%", md: "auto" },
-                        bgcolor: "#177574",
-                        "&:hover": { bgcolor: "#125c5b" },
+                        width: "100%",
+                        bgcolor: "#9fcddb",
+                        color: "#1b4332",
                         py: 1.5,
-                        px: 3.5,
+                        px: 2,
+                        borderRadius: 2,
+                        justifyContent: "space-between",
                         textTransform: "none",
                         fontWeight: "bold",
+                        boxShadow: "none",
+                        "&:hover": {
+                            bgcolor: "#8abdc9",
+                            boxShadow: "none"
+                        }
                     }}
                 >
-                    Comparison charts: See your results <span>&nbsp;→</span>
+                    Comparison charts: See your results
+                    <span>→</span>
                 </Button>
 
                 <Button
@@ -151,24 +353,26 @@ export default function ReviewStep({
                     href="/learn"
                     variant="contained"
                     sx={{
-                        width: { xs: "100%", md: "auto" },
-                        bgcolor: "#80cbc4",
-                        color: "#004d40",
-                        "&:hover": { bgcolor: "#4db6ac" },
+                        width: "100%",
+                        bgcolor: "#177574",
+                        color: "white",
                         py: 1.5,
-                        px: 3,
+                        px: 2,
+                        borderRadius: 2,
+                        justifyContent: "space-between",
                         textTransform: "none",
                         fontWeight: "bold",
                         boxShadow: "none",
+                        "&:hover": {
+                            bgcolor: "#125c5b",
+                            boxShadow: "none"
+                        }
                     }}
                 >
-                    Explore the EV costs guide <span>&nbsp;→</span>
+                    Explore the EV costs guide
+                    <span>→</span>
                 </Button>
             </Box>
-
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", textAlign: { md: "right" } }}>
-                You can go back to review any step.
-            </Typography>
         </Box>
     );
 }
