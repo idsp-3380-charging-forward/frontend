@@ -12,6 +12,7 @@ import {
 } from '@mui/icons-material';
 import { Box, Breadcrumbs, Button, Card, CardContent, Container, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import ChatbotLauncher from '../../components/features/chatbot/ChatbotLauncher';
 
@@ -19,68 +20,104 @@ export default function ChargingBasicsPage() {
     const [topic, setTopic] = useState('');
 
     return (
-        <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: 10 }}>
+        <Container maxWidth="lg" sx={{ pt: 0, pb: 10, bgcolor: '#edf5f8' }}>
+            {/* Header Section */}
+            <Box
+                sx={{
+                    backgroundImage: 'url("/backgrounds/charging basics header.png")',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat',
+                    minHeight: { xs: 240, md: 300 },
+                    mb: 3,
+                    display: 'flex',
+                    alignItems: 'center',
+                    mx: { xs: -2, md: -3 },
+                    px: { xs: 3, md: 7 },
+                    py: { xs: 4, md: 5 }
+                }}
+            >
+                <Box sx={{ maxWidth: 430 }}>
+                    <Typography
+                        variant="h3"
+                        component="h1"
+                        sx={{
+                            fontWeight: 'bold',
+                            mb: 2,
+                            color: '#1b4332',
+                            fontSize: { xs: '2rem', md: '2.75rem' }
+                        }}
+                    >
+                        Make charging fit your life.
+                    </Typography>
+
+                    <Typography
+                        variant="body1"
+                        sx={{
+                            color: '#1b4332',
+                            fontSize: '1rem',
+                            maxWidth: 360
+                        }}
+                    >
+                        Understand your options at home, at work, and on the road.
+                    </Typography>
+                </Box>
+            </Box>
+
             {/* Breadcrumbs */}
-            <Breadcrumbs separator="/" aria-label="breadcrumb" sx={{ mb: 3, '& .MuiBreadcrumbs-separator': { color: '#177574' } }}>
-                <Link href="/" style={{ color: '#177574', textDecoration: 'none', fontWeight: '500' }}>
+            <Breadcrumbs
+                separator="/"
+                aria-label="breadcrumb"
+                sx={{
+                    mb: 3,
+                    '& .MuiBreadcrumbs-separator': {
+                        color: '#177574'
+                    }
+                }}
+            >
+                <Link
+                    href="/"
+                    style={{
+                        color: '#177574',
+                        textDecoration: 'none',
+                        fontWeight: '500'
+                    }}
+                >
                     Home
                 </Link>
-                <Link href="/learn" style={{ color: '#177574', textDecoration: 'none', fontWeight: '500' }}>
-                    Learn
+
+                <Link
+                    href="/learn"
+                    style={{
+                        color: '#177574',
+                        textDecoration: 'none',
+                        fontWeight: '500'
+                    }}
+                >
+                    Explore
                 </Link>
-                <Typography color="text.primary" sx={{ fontWeight: 'bold', color: '#1b4332' }}>
+
+                <Typography
+                    sx={{
+                        fontWeight: 'bold',
+                        color: '#1b4332'
+                    }}
+                >
                     Charging Basics
                 </Typography>
             </Breadcrumbs>
 
-            {/* Step Indicator */}
-            <Box sx={{ mb: 2 }}>
-                <Typography variant="caption" fontWeight="bold" sx={{ color: '#177574', letterSpacing: 1, display: 'block', mb: 1 }}>
-                    STEP 2 OF 3 / CHARGING BASICS
-                </Typography>
-                <Box sx={{ display: 'flex', gap: 1, mb: 4, maxWidth: 300 }}>
-                    <Box sx={{ flex: 1, height: 4, bgcolor: '#177574', borderRadius: 2 }} />
-                    <Box sx={{ flex: 1, height: 4, bgcolor: '#177574', borderRadius: 2 }} />
-                    <Box sx={{ flex: 1, height: 4, bgcolor: '#e0e0e0', borderRadius: 2 }} />
-                </Box>
-            </Box>
-
-            {/* Header Section */}
-            <Box sx={{ mb: 4 }}>
-                <Typography variant="h3" component="h1" sx={{ fontWeight: 'bold', mb: 1.5, color: '#1b4332', fontSize: { xs: '2rem', md: '2.75rem' } }}>
-                    Make charging fit your life.
-                </Typography>
-                <Typography variant="body1" sx={{ mb: 4, fontSize: '1.1rem', color: 'text.secondary' }}>
-                    Understand your options at home, at work, and on the road.
-                </Typography>
-
-                {/* Browse Topics Dropdown */}
-                <FormControl sx={{ width: '100%', mb: 4 }}>
-                    <Select
-                        value={topic}
-                        onChange={(e) => setTopic(e.target.value)}
-                        displayEmpty
-                        IconComponent={KeyboardArrowDownIcon}
-                        sx={{
-                            bgcolor: '#9fcddb',
-                            borderRadius: 3,
-                            color: '#1b4332',
-                            fontWeight: 'bold',
-                            '& .MuiOutlinedInput-notchedOutline': { border: 'none' },
-                            '&:hover .MuiOutlinedInput-notchedOutline': { border: 'none' },
-                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { border: 'none' }
-                        }}
-                    >
-                        <MenuItem value="" disabled>Browse topics</MenuItem>
-                        <MenuItem value="power-vs-energy">Power vs energy</MenuItem>
-                        <MenuItem value="charging-level">Choose a charging level</MenuItem>
-                        <MenuItem value="connector">Know your connector</MenuItem>
-                        <MenuItem value="affects-speed">What affects speed?</MenuItem>
-                        <MenuItem value="public-charging">Find public charging</MenuItem>
-                        <MenuItem value="routine">Build your routine</MenuItem>
-                    </Select>
-                </FormControl>
-            </Box>
+            {/* Browse Topics */}
+            <Typography
+                variant="subtitle1"
+                fontWeight="bold"
+                sx={{
+                    mb: 2,
+                    color: '#1b4332'
+                }}
+            >
+                <strong>Browse topics</strong>
+            </Typography>
 
             {/* Topic Cards Grid */}
             <Box
@@ -91,144 +128,457 @@ export default function ChargingBasicsPage() {
                     mb: 4
                 }}
             >
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/PowerVSEnergy.svg"
+                            alt="Power versus energy"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <ElectricBoltIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    Power vs energy
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                kW measures charging power. kWh measures stored energy. Higher kW means faster charging; higher kWh means more range.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>Power vs energy</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                kW measures <strong>charging power.</strong> kWh measures stored energy. Higher kW means faster charging; higher kWh means more range.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
                     </CardContent>
                 </Card>
 
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/chargingLevels.svg"
+                            alt="Choose a charging level"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <EvStationOutlinedIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    Choose a charging level
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                Level 1: household outlets. Level 2: homes, workplaces, and public locations. DC fast: road trips and quick stops.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>Choose a charging level</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                <strong>Level 1:</strong> household outlets. Level 2: homes, workplaces, and public locations. DC fast: road trips and quick stops.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
                     </CardContent>
                 </Card>
 
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/knowYourCharger.svg"
+                            alt="Know your connector"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <ElectricalServicesIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    Know your connector
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                Explore J1772, NACS, CCS Type 1, and CHAdeMO. Connector compatibility matters before you plug in.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>Know your connector</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                Explore J1772, NACS, CCS Type 1, and CHAdeMO. <strong>Connector compatibility</strong> matters before you plug in.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
                     </CardContent>
                 </Card>
 
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/whatAffectsSpd.svg"
+                            alt="What affects speed?"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <SpeedIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    What affects speed?
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                Battery charge, vehicle limits, charger capacity, battery management, and cold weather affect charging speed.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>What affects speed?</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                Battery charge, vehicle limits, charger capacity, battery management, and <strong>cold weather</strong> affect charging speed.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
                     </CardContent>
                 </Card>
 
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/publicCharging.svg"
+                            alt="Find public charging"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <MapOutlinedIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    Find public charging
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                Use in-vehicle navigation, charging network apps, or tools such as PlugShare. Check connector type and availability.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>Find public charging</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                Use in-vehicle navigation, <strong>charging network apps,</strong> or tools such as
+                                PlugShare. Check connector type and availability.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'underline' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
                     </CardContent>
                 </Card>
 
-                <Card variant="outlined" sx={{ borderRadius: 4, display: 'flex', flexDirection: 'column', p: 1, borderColor: '#e0e0e0', bgcolor: '#fbfbfb' }}>
-                    <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Card
+                    variant="outlined"
+                    sx={{
+                        borderRadius: 4,
+                        display: 'flex',
+                        overflow: 'hidden',
+                        borderColor: '#e0e0e0',
+                        bgcolor: '#fbfbfb'
+                    }}
+                >
+                    <Box
+                        sx={{
+                            width: 120,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0
+                        }}
+                    >
+                        <Image
+                            src="/vectors/buildingRoutine.svg"
+                            alt="Build your routine"
+                            width={100}
+                            height={100}
+                            style={{ objectFit: 'contain' }}
+                        />
+                    </Box>
+
+                    <CardContent
+                        sx={{
+                            flexGrow: 1,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between'
+                        }}
+                    >
                         <Box>
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                                <HomeOutlinedIcon sx={{ color: '#177574' }} />
-                                <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                                    Build your routine
-                                </Typography>
-                            </Box>
-                            <Typography variant="body2" sx={{ mb: 4, color: 'text.secondary' }}>
-                                Level 1 or 2 suits everyday charging. DC fast charging is useful on longer trips or when time is limited.
+                            <Typography
+                                variant="h6"
+                                fontWeight="bold"
+                                sx={{ mb: 1.5, color: '#1b4332' }}
+                            >
+                                <strong>Build your routine</strong>
+                            </Typography>
+
+                            <Typography
+                                variant="body2"
+                                sx={{ color: 'text.secondary' }}
+                            >
+                                <strong>Level 1</strong> or 2 suits everyday charging. DC fast charging is useful on longer trips or when time is limited.
                             </Typography>
                         </Box>
+
                         <Button
                             component={Link}
                             href="/charging-basics/full-guide"
                             endIcon={<ArrowForwardIcon />}
-                            sx={{ p: 0, justifyContent: 'flex-start', color: '#177574', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'transparent', textDecoration: 'none' } }}
+                            sx={{
+                                p: 0,
+                                mt: 2,
+                                width: '100%',
+                                justifyContent: 'space-between',
+                                color: '#177574',
+                                textTransform: 'none',
+                                fontWeight: 'bold',
+                                '&:hover': {
+                                    bgcolor: 'transparent',
+                                    textDecoration: 'underline'
+                                }
+                            }}
                         >
                             Learn more
                         </Button>
@@ -237,22 +587,51 @@ export default function ChargingBasicsPage() {
             </Box>
 
             {/* Complete Picture Banner */}
-            <Box sx={{ bgcolor: '#9fcddb', borderRadius: 4, p: 4, mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
-                <Box>
-                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 1 }}>
-                        Want the complete picture?
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#1b4332' }}>
-                        Find all the original information together in the Charging Basics full guide.
-                    </Typography>
-                </Box>
+            <Box
+                sx={{
+                    bgcolor: '#9fcddb',
+                    borderRadius: 4,
+                    p: 4,
+                    mb: 4,
+                    position: 'relative',
+                    overflow: 'visible'
+                }}
+            >
+                <Typography
+                    variant="h6"
+                    fontWeight="bold"
+                    sx={{ color: '#1b4332', mb: 1 }}
+                >
+                    <strong>In-Depth EV Information</strong>
+                </Typography>
+
+                <Typography
+                    variant="body2"
+                    sx={{
+                    color: '#1b4332',
+                    mb: 2,
+                    maxWidth: 520
+                    }}
+                >
+                    Find all the original information together in the Charging Basics <strong>full guide.</strong>
+                </Typography>
+
                 <Button
                     component={Link}
                     href="/charging-basics/full-guide"
                     endIcon={<ArrowForwardIcon />}
-                    sx={{ color: '#1b4332', textTransform: 'none', fontWeight: 'bold', '&:hover': { bgcolor: 'rgba(255,255,255,0.2)' } }}
+                    sx={{
+                    p: 0,
+                    color: '#177574',
+                    textTransform: 'none',
+                    fontWeight: 'bold',
+                    '&:hover': {
+                        bgcolor: 'transparent',
+                        textDecoration: 'underline'
+                    }
+                    }}
                 >
-                    Read the full guide
+                    <strong>Read the full guide</strong>
                 </Button>
             </Box>
 
@@ -276,7 +655,7 @@ export default function ChargingBasicsPage() {
                     '&:hover': { bgcolor: '#125c5b', boxShadow: 'none' }
                 }}
             >
-                Continue to Cost Calculator
+                <strong>Continue to Cost Calculator</strong>
             </Button>
 
             <ChatbotLauncher />

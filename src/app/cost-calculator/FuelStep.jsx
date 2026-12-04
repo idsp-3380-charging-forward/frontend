@@ -30,26 +30,16 @@ export default function FuelStep({ formData, onChange, onNext }) {
 
     return (
         <Box>
-            <Typography
-                variant="h4"
-                fontWeight="bold"
-                gutterBottom>
-                Compare fuel types
+            <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ color: '#1b4332' }}>
+                <strong>Compare fuel types</strong>
             </Typography>
-            <Typography
-                variant="body1"
-                color="text.secondary"
-                sx={{ mb: 4 }}>
-                Select the two fuel types you want to compare.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 4, color: '#1b4332' }}>
+                Select the <strong>two fuel types</strong> you want to compare.
             </Typography>
 
-            <Paper
-                elevation={0}
-                sx={{ border: "1px solid #e0e0e0", p: 3, mb: 4 }}>
-                <Typography
-                    fontWeight="bold"
-                    gutterBottom>
-                    Compare fuel types
+            <Paper elevation={0} sx={{ border: "none", color: '#1b4332', p: 3, mb: 3, borderRadius: 2, }}>
+                <Typography fontWeight="bold" sx={{ mb: 2.5 }}>
+                    <strong>Compare fuel types</strong>
                 </Typography>
 
                 <Box
@@ -66,11 +56,36 @@ export default function FuelStep({ formData, onChange, onNext }) {
                             sx={{ mb: 1 }}>
                             First fuel type
                         </Typography>
-                        <FormControl fullWidth>
+                        <FormControl
+                            fullWidth
+                            sx={{
+                                maxWidth: 520
+                            }}
+                        >
                             <Select
                                 value={formData.firstFuel}
                                 onChange={handleFirstFuelChange}
-                                size="small">
+                                sx={{
+                                    bgcolor: "transparent",
+                                    color: "#1b4332",
+                                    "& .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "&:hover .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "& .MuiSelect-select": {
+                                        py: 1,
+                                        px: 1.5
+                                    },
+                                    "& .MuiSvgIcon-root": {
+                                        color: "#177574"
+                                    }
+                                }}
+                            >
                                 {FUEL_OPTIONS.map((option) => (
                                     <MenuItem
                                         key={option.value}
@@ -99,11 +114,36 @@ export default function FuelStep({ formData, onChange, onNext }) {
                             sx={{ mb: 1 }}>
                             Compare with
                         </Typography>
-                        <FormControl fullWidth>
+                        <FormControl
+                            fullWidth
+                            sx={{
+                                maxWidth: 520
+                            }}
+                        >
                             <Select
                                 value={formData.secondFuel}
                                 onChange={handleSecondFuelChange}
-                                size="small">
+                                sx={{
+                                    bgcolor: "transparent",
+                                    color: "#1b4332",
+                                    "& .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "&:hover .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                                        border: "none"
+                                    },
+                                    "& .MuiSelect-select": {
+                                        py: 1,
+                                        px: 1.5
+                                    },
+                                    "& .MuiSvgIcon-root": {
+                                        color: "#177574"
+                                    }
+                                }}
+                            >
                                 {FUEL_OPTIONS.map((option) => (
                                     <MenuItem
                                         key={option.value}
@@ -128,21 +168,25 @@ export default function FuelStep({ formData, onChange, onNext }) {
                     variant="contained"
                     onClick={onNext}
                     sx={{
-                        width: { xs: "100%", sm: "auto" },
-                        bgcolor: "#177574",
-                        "&:hover": { bgcolor: "#125c5b" },
+                        width: "100%",
+                        bgcolor: "#9fcddb",
+                        color: "#1b4332",
                         py: 1.5,
-                        px: 4,
+                        px: 2,
+                        borderRadius: 2,
+                        justifyContent: "space-between",
                         textTransform: "none",
-                    }}>
-                    Continue: Your driving profile <span>&nbsp;→</span>
+                        fontWeight: "bold",
+                        boxShadow: "none",
+                        "&:hover": {
+                            bgcolor: "#8abdc9",
+                            boxShadow: "none"
+                        }
+                    }}
+                >
+                    Continue: Your driving profile
+                    <span>→</span>
                 </Button>
-                <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ mt: { xs: 2, sm: 0 } }}>
-                    You can go back to review any step.
-                </Typography>
             </Box>
         </Box>
     );

@@ -46,24 +46,24 @@ export default function PricingStep({ formData, onChange, onNext }) {
 
     return (
         <Box>
-            <Typography variant="h4" fontWeight="bold" gutterBottom>
-                Check your energy prices
+            <Typography variant="h4" fontWeight="bold" gutterBottom sx={{ color: '#1b4332' }}>
+                <strong>Check your energy prices</strong>
             </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-                Review the values from your province or territory and adjust as needed.
+            <Typography variant="body1" color="text.secondary" sx={{ mb: 4, color: '#1b4332' }}>
+                Review the values from your <strong>province or territory</strong> and adjust as needed.
             </Typography>
 
-            <Paper elevation={0} sx={{ border: "1px solid #e0e0e0", p: 3, mb: 2, borderRadius: 2 }}>
+            <Paper elevation={0} sx={{ border: "none", p: 3, mb: 2, borderRadius: 2, color: '#1b4332' }}>
                 <Typography fontWeight="bold" gutterBottom>
-                    Energy &amp; fuel pricing
+                    <strong>Energy &amp; fuel pricing</strong>
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
                     Auto-filled from {provinceData.name}. You can override these values.
                 </Typography>
 
-                <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 3 }}>
+                <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 3, }}>
                     <Box sx={{ flex: 1 }}>
-                        <Typography variant="body2" fontWeight="medium" sx={{ mb: 1 }}>
+                        <Typography variant="body2" fontWeight="medium" sx={{ mb: 1, }}>
                             Electricity rate
                         </Typography>
                         <TextField
@@ -113,10 +113,10 @@ export default function PricingStep({ formData, onChange, onNext }) {
                 disableGutters
                 elevation={0}
                 defaultExpanded
-                sx={{ border: "1px solid #e0e0e0", borderRadius: "8px !important", mb: 2, "&:before": { display: "none" } }}
+                sx={{ border: "1px solid #e0e0e0", borderRadius: "8px !important", mb: 2, color: '#1b4332', "&:before": { display: "none" } }}
             >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography fontWeight="bold">Incentives &amp; rebates</Typography>
+                    <Typography fontWeight="bold"><strong>Incentives &amp; rebates</strong></Typography>
                 </AccordionSummary>
                 <AccordionDetails sx={{ pt: 0, pb: 3 }}>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
@@ -154,7 +154,7 @@ export default function PricingStep({ formData, onChange, onNext }) {
                             />
                         </Box>
 
-                        <Box sx={{ p: 2, bgcolor: "#fafafa", borderRadius: 1.5, border: "1px solid #eeeeee" }}>
+                        <Box sx={{ p: 2, bgcolor: "#fafafa", borderRadius: 1.5, border: "1px solid #eeeeee", }}>
                             <Typography variant="subtitle2" fontWeight="bold" gutterBottom>
                                 {labelB} (Avg. MSRP {formatCurrency(varB?.msrp_avg || 0)})
                             </Typography>
@@ -190,11 +190,11 @@ export default function PricingStep({ formData, onChange, onNext }) {
             <Accordion
                 disableGutters
                 elevation={0}
-                sx={{ border: "1px solid #e0e0e0", borderRadius: "8px !important", mb: 2, "&:before": { display: "none" } }}
+                sx={{ border: "1px solid #e0e0e0", borderRadius: "8px !important", mb: 2, color: '#1b4332', "&:before": { display: "none" } }}
             >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <Typography fontWeight="bold">
-                        Advanced options (maintenance, insurance, depreciation)
+                        <strong>Advanced options</strong> (maintenance, insurance, depreciation)
                     </Typography>
                 </AccordionSummary>
                 <AccordionDetails sx={{ pt: 0, pb: 3 }}>
@@ -282,45 +282,29 @@ export default function PricingStep({ formData, onChange, onNext }) {
                 </AccordionDetails>
             </Accordion>
 
-            <Accordion
-                disableGutters
-                elevation={0}
-                sx={{ border: "1px solid #e0e0e0", borderRadius: "8px !important", mb: 4, "&:before": { display: "none" } }}
-            >
-                <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                    <Typography fontWeight="bold">Methodology, data sources, &amp; FAQ</Typography>
-                </AccordionSummary>
-                <AccordionDetails sx={{ pt: 0, pb: 2.5 }}>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                        Electricity &amp; fuel rates: {provinceData.source} ({provinceData.updated}) · Grid carbon intensity:{" "}
-                        {provinceData.grid_co2_g_per_kwh} g CO₂/kWh.
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        TCO combines net purchase price (average MSRP minus applicable rebates), blended city/highway fuel
-                        costs, annual maintenance and insurance, and compound annual depreciation over your ownership period.
-                    </Typography>
-                </AccordionDetails>
-            </Accordion>
-
             <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row-reverse" }, alignItems: "center", justifyContent: "space-between" }}>
                 <Button
                     variant="contained"
                     onClick={onNext}
                     sx={{
-                        width: { xs: "100%", sm: "auto" },
-                        bgcolor: "#177574",
-                        "&:hover": { bgcolor: "#125c5b" },
+                        width: "100%",
+                        bgcolor: "#9fcddb",
+                        color: "#1b4332",
                         py: 1.5,
-                        px: 4,
+                        px: 2,
+                        borderRadius: 2,
+                        justifyContent: "space-between",
                         textTransform: "none",
                         fontWeight: "bold",
+                        boxShadow: "none",
+                        "&:hover": {
+                            bgcolor: "#8abdc9",
+                            boxShadow: "none"
+                        }
                     }}
                 >
                     Continue: Review your comparison <span>&nbsp;→</span>
                 </Button>
-                <Typography variant="caption" color="text.secondary" sx={{ mt: { xs: 2, sm: 0 } }}>
-                    You can go back to review any step.
-                </Typography>
             </Box>
         </Box>
     );

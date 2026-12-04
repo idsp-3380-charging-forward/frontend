@@ -11,16 +11,21 @@ import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   return (
     <Box
       component="footer"
       sx={{
-        bgcolor: "#1b4332",
-        color: "white",
-        py: 4,
-        mt: 6
+        bgcolor: '#1b4332',
+        color: 'white',
+        width: '100%',
+        py: { xs: 4, md: 5 },
+        pb: { xs: 6, md: 6 }
       }}
     >
       <Container maxWidth="lg">
@@ -81,7 +86,7 @@ export default function Footer() {
             <Typography
               variant="h6"
               fontWeight="bold"
-              sx={{ mb: 2 }}
+              sx={{ mb: 2, color: '#9fcddb' }}
             >
               Our Partners
             </Typography>
@@ -118,22 +123,29 @@ export default function Footer() {
           </Box>
 
           <Box>
-            <Typography
+             <Typography
               variant="h6"
               fontWeight="bold"
-              sx={{ mb: 2 }}
+              sx={{
+                mb: 2,
+                color: '#9fcddb'
+              }}
             >
               Our Mission
             </Typography>
-
-            <Typography
-              variant="body2"
-              sx={{ lineHeight: 1.6 }}
-            >
-              Charging Forward provides resources and opportunities
-              to gather unbiased information about electric vehicles,
-              in the context of rural community living to see if an EV
-              would be functional for their lifestyle.
+            
+            <Typography variant="body2">
+              {isHome ? (
+                <>
+                  Unbiased info about electric vehicles for rural communities, so you can see if an EV{" "}
+                  <strong>fits your lifestyle.</strong>
+                </>
+              ) : (
+                <>
+                  Charging Forward provides resources and opportunities to gather unbiased info about electric vehicles,
+                  in the context of rural community living to see if an EV would be functional for their lifestyle.
+                </>
+              )}
             </Typography>
           </Box>
         </Box>

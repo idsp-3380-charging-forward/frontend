@@ -1,12 +1,6 @@
 "use client";
 
 import {
-    ExpandMore as ExpandMoreIcon
-} from '@mui/icons-material';
-import {
-    Accordion,
-    AccordionDetails,
-    AccordionSummary,
     Box,
     Breadcrumbs,
     Container,
@@ -14,18 +8,12 @@ import {
     Typography
 } from '@mui/material';
 import Link from 'next/link';
-import { useState } from 'react';
 import ChatbotLauncher from '../../../components/features/chatbot/ChatbotLauncher';
+import Image from "next/image";
 
 export default function ChargingBasicsFullGuidePage() {
-    const [expanded, setExpanded] = useState('panel1');
-
-    const handleChange = (panel) => (event, isExpanded) => {
-        setExpanded(isExpanded ? panel : false);
-    };
-
     return (
-        <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: 10 }}>
+        <Container maxWidth="lg" sx={{ pt: { xs: 4, md: 6 }, pb: 10, bgcolor: "#dfeef3" }}>
             {/* Breadcrumbs */}
             <Breadcrumbs separator="/" aria-label="breadcrumb" sx={{ mb: 3, '& .MuiBreadcrumbs-separator': { color: '#177574' } }}>
                 <Link href="/" style={{ color: '#177574', textDecoration: 'none', fontWeight: '500' }}>
@@ -44,254 +32,448 @@ export default function ChargingBasicsFullGuidePage() {
 
             {/* Header Section */}
             <Box sx={{ mb: 4 }}>
-                <Typography variant="caption" fontWeight="bold" sx={{ color: '#177574', letterSpacing: 1, display: 'block', mb: 1 }}>
-                    FULL GUIDE
-                </Typography>
-                <Typography variant="h3" component="h1" sx={{ fontWeight: 'bold', mb: 1.5, color: '#1b4332', fontSize: { xs: '2rem', md: '2.75rem' } }}>
-                    Charging, explained
-                </Typography>
-                <Typography variant="body1" sx={{ mb: 4, fontSize: '1.1rem', color: 'text.secondary' }}>
-                    All the detail, in one place. Read in order or find the topic you need.
-                </Typography>
 
-                {/* In this guide Box */}
-                <Box sx={{ bgcolor: '#9fcddb', borderRadius: 4, p: 3, mb: 6 }}>
-                    <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
-                        In this guide
+            {/* Image + title */}
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 2,
+                    mb: 3,
+                    maxWidth: 820,
+                    mx: "auto"
+                }}
+            >
+                <Image
+                    src="/vectors/in-depthInfo.svg"
+                    alt="ZEV guide"
+                    width={150}
+                    height={150}
+                    style={{
+                        objectFit: "contain",
+                        marginTop: "8px",
+                        position: "relative",
+                        marginLeft: "-45px",
+                        left: "-85px",
+                        top: "30px"
+                    }}
+                />
+
+                <Box
+                    sx={{
+                        position: "relative",
+                        top: 75,
+                        left: -83
+                    }}
+                >
+                    <Typography
+                        variant="h3"
+                        component="h1"
+                        sx={{
+                            fontWeight: "bold",
+                            mb: 1.5,
+                            color: "#1b4332",
+                            fontSize: { xs: "2rem", md: "2.75rem" },
+                        }}
+                    >
+                        Charging, explained
                     </Typography>
-                    <Stack spacing={1}>
-                        <Typography variant="body2" component="a" href="#panel1" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            01 The essentials
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel2" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            02 Power vs energy
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel3" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            03 Charging levels
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel4" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            04 Connectors & adapters
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel5" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            05 What affects charging speed?
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel6" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            06 Finding public charging
-                        </Typography>
-                        <Typography variant="body2" component="a" href="#panel7" sx={{ color: '#1b4332', textDecoration: 'none', fontWeight: '500', '&:hover': { textDecoration: 'underline' } }}>
-                            07 Choosing your charging routine
-                        </Typography>
-                    </Stack>
+
+                    <Typography
+                        variant="body1"
+                        sx={{
+                            fontSize: "1.1rem",
+                            color: "text.secondary",
+                            color: "#1b4332"
+                        }}
+                    >
+                        All the detail, in <strong>one place.</strong> Read in order or find the topic you need.
+                    </Typography>
                 </Box>
             </Box>
 
-            {/* Collapsible Accordions */}
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, mb: 6 }}>
-                {/* Panel 1 */}
-                <Accordion
+            {/* In this guide */}
+            <Box
+                sx={{
+                    bgcolor: "#9fcddb",
+                    borderRadius: 4,
+                    p: 3,
+                    mt: 14,
+                    mb: 6,
+                    maxWidth: 770,
+                    mx: "auto",
+                }}
+            >
+                <Typography
+                    variant="subtitle1"
+                    fontWeight="bold"
+                    sx={{
+                        color: "#1b4332",
+                        mb: 2
+                    }}
+                >
+                    <strong>In this guide</strong>
+                </Typography>
+
+                <Typography
+                    variant="body2"
+                    sx={{
+                        color: "#1b4332",
+                        position: "relative",
+                        top: -17,
+                        mb: 2
+                    }}
+                >
+                    Click on a topic to jump to it.
+                </Typography>
+
+                <Stack spacing={1}>
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel1"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>01 The essentials</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel2"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>02 Power vs energy</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel3"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>03 Charging levels</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel4"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>04 Connectors & adapters</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel5"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>05 What affects charging speed?</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel6"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>06 Finding public charging</strong>
+                    </Typography>
+
+                    <Typography
+                        variant="body2"
+                        component="a"
+                        href="#panel7"
+                        sx={{
+                            color: "#1b4332",
+                            textDecoration: "none",
+                            fontWeight: "500",
+                            "&:hover": { textDecoration: "underline" }
+                        }}
+                    >
+                        <strong>07 Choosing your charging routine</strong>
+                    </Typography>
+                </Stack>
+            </Box>
+
+            </Box>
+
+            {/* Full guide sections */}
+            <Box
+                sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 2,
+                    mb: 6,
+                    maxWidth: 820,
+                    mx: 'auto'
+                }}
+            >
+                {/* 01 */}
+                <Box
                     id="panel1"
-                    expanded={expanded === 'panel1'}
-                    onChange={handleChange('panel1')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            01 / The essentials
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Electric vehicles (EVs) are charged using different charger types, speeds, and connectors. Understanding a few core concepts helps you choose the most practical charging option for your needs.
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>01 / The essentials</strong>
+                    </Typography>
 
-                {/* Panel 2 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Electric vehicles (EVs) are charged using different charger types, speeds, and connectors. Understanding a few core concepts helps you choose the most practical <strong>charging option</strong> for your needs.
+                    </Typography>
+                </Box>
+
+                {/* 02 */}
+                <Box
                     id="panel2"
-                    expanded={expanded === 'panel2'}
-                    onChange={handleChange('panel2')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            02 / Power vs energy
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Kilowatts (kW) measure charging power — how fast electricity flows into the vehicle.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Kilowatt-hours (kWh) measure energy — how much electricity a battery can store.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Higher kW means faster charging, while higher kWh means more driving range.
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>02 / Power vs energy</strong>
+                    </Typography>
 
-                {/* Panel 3 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Kilowatts (kW) measure <strong>charging power</strong> — how fast electricity flows into the vehicle.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Kilowatt‑hours (kWh) <strong>measure energy</strong> — how much electricity a battery can store.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332' }}>
+                        Higher kW <strong>means faster charging,</strong> while higher kWh means more driving range.
+                    </Typography>
+                </Box>
+
+                {/* 03 */}
+                <Box
                     id="panel3"
-                    expanded={expanded === 'panel3'}
-                    onChange={handleChange('panel3')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            03 / Charging levels
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332', mb: 1 }}>
-                            Level 1 (120 V)
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            • Adds roughly 5–8 km of range per hour<br />
-                            • Uses a standard household outlet<br />
-                            • Best for overnight home charging and low daily driving
-                        </Typography>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>03 / Charging levels</strong>
+                    </Typography>
 
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332', mb: 1, mt: 2 }}>
-                            Level 2 (208–240 V)
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            • Adds about 20–60 km of range per hour<br />
-                            • Common at homes, workplaces, and public locations<br />
-                            • Ideal for daily charging during work or errands
-                        </Typography>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>Level 1</strong> (120 V)
+                        <br />
+                        Adds roughly 5–8 km of range per hour
+                        <br />
+                        Uses a standard household outlet
+                        <br />
+                        Best for overnight home charging and low daily driving
+                    </Typography>
 
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332', mb: 1, mt: 2 }}>
-                            DC Fast Charging (Level 3)
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            • Can add 300–400 km of range per hour<br />
-                            • Often found along highways and major travel routes<br />
-                            • Best for road trips and quick recharging stops
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>Level 2</strong> (208–240 V)
+                        <br />
+                        Adds about 20–60 km of range per hour
+                        <br />
+                        Common at homes, workplaces, and public locations
+                        <br />
+                        Ideal for daily charging during work or errands
+                    </Typography>
 
-                {/* Panel 4 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>DC Fast Charging</strong> (Level 3)
+                        <br />
+                        Can add 300–400 km of range per hour
+                        <br />
+                        Often found along highways and major travel routes
+                        <br />
+                        Best for road trips and quick recharging stops
+                    </Typography>
+                </Box>
+
+                {/* 04 */}
+                <Box
                     id="panel4"
-                    expanded={expanded === 'panel4'}
-                    onChange={handleChange('panel4')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            04 / Connectors & adapters
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332' }}>Type 1 / J1772</Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>Standard for Level 1 & Level 2 charging.</Typography>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>04 / Connectors & adapters</strong>
+                    </Typography>
 
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332' }}>Tesla (NACS)</Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>Used by Tesla and increasingly adopted by other manufacturers Supports Level 1, 2 and DC fast charging.</Typography>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Type 1 / J1772
+                    </Typography>
 
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332' }}>CCS Type 1</Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>Widely used for DC fast charging.</Typography>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Standard for <strong>Level 1</strong>
+                        <br />
+                        & Level 2 charging
+                    </Typography>
 
-                        <Typography variant="body2" fontWeight="bold" sx={{ color: '#1b4332' }}>CHAdeMO</Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>An older fast-charging option being phased out.</Typography>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Tesla (NACS)
+                    </Typography>
 
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>Adapters may allow vehicles to use chargers with different connector types.</Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Used by Tesla and increasingly adopted by other manufacturers Supports <strong>Level 1,</strong> 2 and DC fast charging
+                    </Typography>
 
-                {/* Panel 5 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        CSS Type 1
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Widely used for DC fast charging
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        CHAdeMO
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        An older fast‑<strong>charging option</strong> being phased out
+                    </Typography>
+                    
+                    <Typography variant="body2" sx={{ color: '#1b4332' }}>
+                        Adapters <strong>may allow vehicles</strong> to use chargers with different connector types.
+                    </Typography>
+                </Box>
+
+                {/* 05 */}
+                <Box
                     id="panel5"
-                    expanded={expanded === 'panel5'}
-                    onChange={handleChange('panel5')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            05 / What affects charging speed?
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Charging speed affects how much driving range is added per hour of charging, but real-world results vary depending on:
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            • Battery state of charge; charging slows as the battery fills<br />
-                            • Vehicle charging limits<br />
-                            • Charger capacity<br />
-                            • Battery management systems that protect battery health<br />
-                            • Cold weather impacts; colder temperatures may temporarily slow charging speed
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>05 / What affects charging speed?</strong>
+                    </Typography>
 
-                {/* Panel 6 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>Charging speed</strong> affects how much driving range is added per hour of charging, but real‑world results vary depending on:
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Battery state of charge; charging slows as the battery fills
+                        <br />
+                        Vehicle charging limits
+                        <br />
+                        Charger capacity
+                        <br />
+                        Battery management systems that protect battery health
+                        <br />
+                        <strong>Cold weather</strong> impacts; colder temperatures may temporarily slow charging speed
+                    </Typography>
+                </Box>
+
+                {/* 06 */}
+                <Box
                     id="panel6"
-                    expanded={expanded === 'panel6'}
-                    onChange={handleChange('panel6')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            06 / Finding public charging
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Public charging is widely available and getting easier to locate:
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            • In-vehicle navigation systems can show nearby chargers, availability, and compatible connector types.<br />
-                            • Charging network mobile apps allow drivers to search for stations, check charging speeds, see real-time status, and start charging sessions.<br />
-                            • Mapping apps and online tools, such as PlugShare, can be used to locate public chargers and do trip planning.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Public chargers are commonly found at shopping centres, workplaces, municipal parking, recreation facilities, and along highways.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            Before plugging in, it&apos;s a good idea to confirm the charger&apos;s connector type, charging level, and availability to avoid delays.
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>06 / Finding public charging</strong>
+                    </Typography>
 
-                {/* Panel 7 */}
-                <Accordion
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>Public charging</strong> is widely available and getting easier to locate:
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        In‑<strong>vehicle navigation systems</strong> can show nearby chargers, availability, and compatible connector types.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Charging network mobile apps allow drivers to search for stations, check In‑<strong>charging speeds,</strong> see real‑time status, and start charging sessions.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Mapping apps and online tools, such as PlugShare, can be used to <strong>locate public chargers</strong> and do trip planning.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Public <strong>chargers are commonly</strong> found at shopping centres, workplaces, municipal parking, recreation facilities, and along highways.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332' }}>
+                        Before plugging in, it’s a good idea to <strong>confirm the charger’s</strong> connector type, charging level, and availability to avoid delays.
+                    </Typography>
+                </Box>
+
+                {/* 07 */}
+                <Box
                     id="panel7"
-                    expanded={expanded === 'panel7'}
-                    onChange={handleChange('panel7')}
-                    variant="outlined"
-                    sx={{ borderRadius: '16px !important', borderColor: '#e0e0e0', bgcolor: '#fbfbfb', '&:before': { display: 'none' }, overflow: 'hidden' }}
+                    sx={{
+                        bgcolor: '#fbfbfb',
+                        borderRadius: 3,
+                        p: 3
+                    }}
                 >
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />} sx={{ p: 2 }}>
-                        <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332' }}>
-                            07 / Choosing your charging routine
-                        </Typography>
-                    </AccordionSummary>
-                    <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            Most everyday charging happens at Level 1 or Level 2.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            DC fast charging is best used for long trips or when time is limited.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2 }}>
-                            The right choice depends on driving habits, vehicle capability, and access to charging infrastructure.
-                        </Typography>
-                        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                            This page is under construction. Check back soon for updates.
-                        </Typography>
-                    </AccordionDetails>
-                </Accordion>
+                    <Typography variant="h6" fontWeight="bold" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>07 / Choosing your charging routine</strong>
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        Most everyday charging happens at <strong>Level 1</strong> or Level 2.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332', mb: 2 }}>
+                        <strong>DC fast charging</strong> is best used for long trips or when time is limited.
+                    </Typography>
+
+                    <Typography variant="body2" sx={{ color: '#1b4332' }}>
+                        The right choice <strong>depends on driving</strong> habits, vehicle capability, and access to charging infrastructure.
+                    </Typography>
+                </Box>
             </Box>
 
             <ChatbotLauncher />
