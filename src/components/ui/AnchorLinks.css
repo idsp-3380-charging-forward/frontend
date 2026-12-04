@@ -1,0 +1,25 @@
+.c-anchor-links {
+  margin-bottom: 48px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #9fcddb;
+}
+
+.c-anchor-links__title {
+  font-weight: 700;
+}
+
+.c-anchor-links__list {
+  list-style: none;    
+  padding: 0;            
+}
+
+.c-anchor-links__link {
+  color: #1b4332;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.c-anchor-links__link:hover {
+  text-decoration: underline;
+}
