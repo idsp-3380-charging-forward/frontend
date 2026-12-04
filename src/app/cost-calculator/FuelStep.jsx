@@ -1,31 +1,31 @@
 "use client";
 
-import { Box, Button, FormControl, MenuItem, Paper, Select, Typography } from "@mui/material";
+import {
+    Box,
+    Button,
+    FormControl,
+    MenuItem,
+    Paper,
+    Select,
+    Typography,
+} from "@mui/material";
 import { FUEL_OPTIONS } from "./calculatorData";
 
 export default function FuelStep({ formData, onChange, onNext }) {
     const handleFirstFuelChange = (e) => {
         const newFuel = e.target.value;
         if (newFuel === formData.secondFuel) {
-            onChange({
-                firstFuel: newFuel,
-                secondFuel: formData.firstFuel,
-            });
-        } else {
-            onChange("firstFuel", newFuel);
+            onChange("secondFuel", formData.firstFuel);
         }
+        onChange("firstFuel", newFuel);
     };
 
     const handleSecondFuelChange = (e) => {
         const newFuel = e.target.value;
         if (newFuel === formData.firstFuel) {
-            onChange({
-                firstFuel: formData.secondFuel,
-                secondFuel: newFuel,
-            });
-        } else {
-            onChange("secondFuel", newFuel);
+            onChange("firstFuel", formData.secondFuel);
         }
+        onChange("secondFuel", newFuel);
     };
 
     return (
@@ -42,9 +42,18 @@ export default function FuelStep({ formData, onChange, onNext }) {
                     <strong>Compare fuel types</strong>
                 </Typography>
 
-                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                    <Box>
-                        <Typography variant="body2" fontWeight="medium" sx={{ mb: 1 }}>
+                <Box
+                    sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", md: "row" },
+                        alignItems: { xs: "flex-start", md: "center" },
+                        gap: 3,
+                        mt: 2,
+                    }}>
+                    <Box sx={{ flex: 1, width: "100%" }}>
+                        <Typography
+                            variant="body2"
+                            sx={{ mb: 1 }}>
                             First fuel type
                         </Typography>
                         <FormControl
@@ -78,20 +87,31 @@ export default function FuelStep({ formData, onChange, onNext }) {
                                 }}
                             >
                                 {FUEL_OPTIONS.map((option) => (
-                                    <MenuItem key={option.value} value={option.value}>
-                                        {option.shortLabel || option.label}
+                                    <MenuItem
+                                        key={option.value}
+                                        value={option.value}>
+                                        {option.label}
                                     </MenuItem>
                                 ))}
                             </Select>
                         </FormControl>
                     </Box>
 
-                    <Typography variant="body2" color="#177574" fontWeight="bold">
+                    <Typography
+                        variant="caption"
+                        color="#177574"
+                        sx={{
+                            fontWeight: "bold",
+                            alignSelf: { md: "flex-end" },
+                            pb: { md: 1 },
+                        }}>
                         versus
                     </Typography>
 
-                    <Box>
-                        <Typography variant="body2" fontWeight="medium" sx={{ mb: 1 }}>
+                    <Box sx={{ flex: 1, width: "100%" }}>
+                        <Typography
+                            variant="body2"
+                            sx={{ mb: 1 }}>
                             Compare with
                         </Typography>
                         <FormControl
@@ -125,8 +145,10 @@ export default function FuelStep({ formData, onChange, onNext }) {
                                 }}
                             >
                                 {FUEL_OPTIONS.map((option) => (
-                                    <MenuItem key={option.value} value={option.value}>
-                                        {option.shortLabel || option.label}
+                                    <MenuItem
+                                        key={option.value}
+                                        value={option.value}>
+                                        {option.label}
                                     </MenuItem>
                                 ))}
                             </Select>
@@ -135,7 +157,13 @@ export default function FuelStep({ formData, onChange, onNext }) {
                 </Box>
             </Paper>
 
-            <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row-reverse" }, alignItems: "center", justifyContent: "space-between" }}>
+            <Box
+                sx={{
+                    display: "flex",
+                    flexDirection: { xs: "column", sm: "row-reverse" },
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                }}>
                 <Button
                     variant="contained"
                     onClick={onNext}
