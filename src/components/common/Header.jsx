@@ -1,142 +1,257 @@
 "use client";
 
 import CalculateOutlinedIcon from "@mui/icons-material/CalculateOutlined";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import CloseIcon from "@mui/icons-material/Close";
-import ElectricCarOutlinedIcon from "@mui/icons-material/ElectricCarOutlined";
-import EvStationOutlinedIcon from "@mui/icons-material/EvStationOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
-import SearchIcon from "@mui/icons-material/Search";
-import { AppBar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, TextField, Toolbar, Typography } from "@mui/material";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import HelpOutlineOutlinedIcon from "@mui/icons-material/HelpOutlineOutlined";
+
+import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
+
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+
 import Navigation from "./Navigation";
 
 export default function Header() {
     const [isNavOpen, setIsNavOpen] = useState(false);
-    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const pathname = usePathname();
 
     return (
         <>
-            <AppBar position="static" elevation={0} sx={{ bgcolor: "#1b4332", p: { xs: 1.5, md: 2 } }}>
-                <Toolbar sx={{ display: "flex", justifyContent: "space-between", minHeight: "auto !important", p: "0 !important" }}>
+            <AppBar
+                position="static"
+                elevation={0}
+                sx={{
+                    bgcolor: "#1b4332",
+                    p: {
+                        xs: 1.5,
+                        md: 2,
+                    },
+                }}>
+                <Toolbar
+                    sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        minHeight: "auto !important",
+                        p: "0 !important",
+                        width: "100%",
+                    }}>
+                    {/* Logo */}
                     <Typography
                         component={Link}
                         href="/"
-                        variant="h6"
                         sx={{
                             textDecoration: "none",
                             color: "white",
-                            fontWeight: "bold",
-                            lineHeight: 1.2,
+
+                            fontSize: {
+                                xs: "1rem",
+                                md: "2rem",
+                            },
+
+                            fontWeight: 400,
                             display: "flex",
-                            flexDirection: { xs: "column", md: "row" },
-                            gap: { md: 1 },
-                            letterSpacing: 1,
-                        }}
-                    >
-                        <span>CHARGING</span>
-                        <span>FORWARD</span>
+                            alignItems: "center",
+                            whiteSpace: "nowrap",
+                        }}>
+                        Charging Forward ›
                     </Typography>
 
-                    <Box sx={{ display: "flex", gap: 1.5 }}>
-                        <IconButton
-                            onClick={() => setIsSearchOpen(true)}
+                    {/* Desktop Navigation */}
+                    <Box
+                        sx={{
+                            display: {
+                                xs: "none",
+                                md: "flex",
+                            },
+
+                            alignItems: "center",
+                            gap: 4,
+                        }}>
+                        {/* Home */}
+                        <Button
+                            component={Link}
+                            href="/"
+                            startIcon={<HomeOutlinedIcon />}
                             sx={{
-                                bgcolor: "#9fcddb",
-                                color: "#1b4332",
+                                color: pathname === "/" ? "#9fcddb" : "white",
+
+                                textTransform: "none",
+                                fontSize: "1rem",
+                                minWidth: 0,
+                                px: 0,
+
+                                "& .MuiButton-startIcon": {
+                                    color:
+                                        pathname === "/" ? "#9fcddb" : "white",
+                                },
+
+                                "&:hover": {
+                                    bgcolor: "transparent",
+                                    color: "#9fcddb",
+                                },
+                            }}>
+                            Home
+                        </Button>
+
+                        {/* Learn */}
+                        <Button
+                            component={Link}
+                            href="/learn"
+                            startIcon={<MenuBookOutlinedIcon />}
+                            sx={{
+                                color:
+                                    (
+                                        pathname.startsWith("/learn") ||
+                                        pathname.startsWith("/zevs-101") ||
+                                        pathname.startsWith("/charging-basics")
+                                    ) ?
+                                        "#9fcddb"
+                                    :   "white",
+
+                                textTransform: "none",
+                                fontSize: "1rem",
+                                minWidth: 0,
+                                px: 0,
+
+                                "& .MuiButton-startIcon": {
+                                    color:
+                                        (
+                                            pathname.startsWith("/learn") ||
+                                            pathname.startsWith("/zevs-101") ||
+                                            pathname.startsWith(
+                                                "/charging-basics",
+                                            )
+                                        ) ?
+                                            "#9fcddb"
+                                        :   "white",
+                                },
+
+                                "&:hover": {
+                                    bgcolor: "transparent",
+                                    color: "#9fcddb",
+                                },
+                            }}>
+                            Learn
+                        </Button>
+
+                        {/* Events */}
+                        <Button
+                            component={Link}
+                            href="/events"
+                            startIcon={<CalendarMonthOutlinedIcon />}
+                            sx={{
+                                color:
+                                    pathname.startsWith("/events") ? "#9fcddb"
+                                    :   "white",
+
+                                textTransform: "none",
+                                fontSize: "1rem",
+                                minWidth: 0,
+                                px: 0,
+
+                                "& .MuiButton-startIcon": {
+                                    color:
+                                        pathname.startsWith("/events") ?
+                                            "#9fcddb"
+                                        :   "white",
+                                },
+
+                                "&:hover": {
+                                    bgcolor: "transparent",
+                                    color: "#9fcddb",
+                                },
+                            }}>
+                            Events
+                        </Button>
+
+                        {/* Myths & Rumors */}
+                        <Button
+                            component={Link}
+                            href="/myths-rumors"
+                            startIcon={<HelpOutlineOutlinedIcon />}
+                            sx={{
+                                color:
+                                    pathname.startsWith("/myths-rumors") ?
+                                        "#9fcddb"
+                                    :   "white",
+
+                                textTransform: "none",
+                                fontSize: "1rem",
+                                minWidth: 0,
+                                px: 0,
+
+                                "& .MuiButton-startIcon": {
+                                    color:
+                                        pathname.startsWith("/myths-rumors") ?
+                                            "#9fcddb"
+                                        :   "white",
+                                },
+
+                                "&:hover": {
+                                    bgcolor: "transparent",
+                                    color: "#9fcddb",
+                                },
+                            }}>
+                            Myths & Rumors
+                        </Button>
+
+                        {/* Cost Calculator */}
+                        <Button
+                            component={Link}
+                            href="/cost-calculator"
+                            startIcon={<CalculateOutlinedIcon />}
+                            sx={{
+                                bgcolor: "#177574",
+                                color: "white",
+                                textTransform: "none",
                                 borderRadius: 2,
-                                p: 1.2,
-                                "&:hover": { bgcolor: "#8abdc9" },
-                            }}
-                        >
-                            <SearchIcon />
-                        </IconButton>
+                                px: 2.5,
+                                py: 1,
+                                fontSize: "1rem",
+
+                                "&:hover": {
+                                    bgcolor: "#125c5b",
+                                },
+                            }}>
+                            Cost Calculator
+                        </Button>
+                    </Box>
+
+                    {/* Mobile Menu */}
+                    <Box
+                        sx={{
+                            display: {
+                                xs: "flex",
+                                md: "none",
+                            },
+                        }}>
                         <Button
                             onClick={() => setIsNavOpen(true)}
                             sx={{
                                 bgcolor: "#9fcddb",
                                 color: "#1b4332",
                                 borderRadius: 2,
-                                px: { xs: 1.2, md: 2 },
-                                minWidth: { xs: 0, md: 90 },
-                                "&:hover": { bgcolor: "#8abdc9" },
-                            }}
-                        >
-                            <Box sx={{ display: { xs: "none", md: "block" }, mr: 1, fontWeight: "bold", textTransform: "none" }}>
-                                Menu
-                            </Box>
+                                minWidth: 48,
+
+                                "&:hover": {
+                                    bgcolor: "#8abdc9",
+                                },
+                            }}>
                             <MenuIcon />
                         </Button>
                     </Box>
                 </Toolbar>
             </AppBar>
 
-            <Drawer
-                anchor="right"
-                open={isSearchOpen}
-                onClose={() => setIsSearchOpen(false)}
-                sx={{
-                    "& .MuiDrawer-paper": {
-                        width: { xs: "100%", sm: 360 },
-                        p: 3,
-                        borderRadius: { sm: "24px 0 0 24px" }
-                    }
-                }}
-            >
-                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-                    <Typography variant="h5" fontWeight="bold">
-                        Search
-                    </Typography>
-                    <IconButton onClick={() => setIsSearchOpen(false)}>
-                        <CloseIcon />
-                    </IconButton>
-                </Box>
-
-                <TextField
-                    fullWidth
-                    placeholder="Search EV topics..."
-                    variant="outlined"
-                    sx={{
-                        mb: 4,
-                        "& .MuiOutlinedInput-root": {
-                            bgcolor: "#9fcddb",
-                            borderRadius: 2,
-                            "& fieldset": { border: "none" },
-                        },
-                    }}
-                />
-
-                <Typography variant="caption" color="#1b4332" fontWeight="bold" sx={{ mb: 2, display: "block" }}>
-                    Explore a topic
-                </Typography>
-
-                <List disablePadding>
-                    {[
-                        { label: "ZEVs 101", href: "/zevs-101", icon: <ElectricCarOutlinedIcon /> },
-                        { label: "Charging Basics", href: "/charging-basics", icon: <EvStationOutlinedIcon /> },
-                        { label: "Cost Calculator", href: "/cost-calculator", icon: <CalculateOutlinedIcon /> },
-                    ].map((item) => (
-                        <ListItem key={item.label} disablePadding sx={{ mb: 1 }}>
-                            <ListItemButton
-                                component={Link}
-                                href={item.href}
-                                onClick={() => setIsSearchOpen(false)}
-                                sx={{ borderRadius: 2 }}
-                            >
-                                <ListItemIcon sx={{ minWidth: 40, color: "#1b4332" }}>{item.icon}</ListItemIcon>
-                                <ListItemText
-                                    primary={item.label}
-                                    sx={{ "& .MuiListItemText-primary": { fontWeight: "medium" } }}
-                                />
-                                <ChevronRightIcon sx={{ color: "text.secondary" }} />
-                            </ListItemButton>
-                        </ListItem>
-                    ))}
-                </List>
-            </Drawer>
-
-            <Navigation open={isNavOpen} onClose={() => setIsNavOpen(false)} />
+            <Navigation
+                open={isNavOpen}
+                onClose={() => setIsNavOpen(false)}
+            />
         </>
     );
 }
