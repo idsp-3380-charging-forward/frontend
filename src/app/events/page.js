@@ -4,6 +4,7 @@ import "../globals.css";
 import { useState } from "react";
 import Accordion from "../../components/ui/Accordion";
 import { Box } from "@mui/material";
+import Link from "next/link";
 import { ArrowForward as ArrowForwardIcon } from "@mui/icons-material";
 
 export default function EventsPage() {

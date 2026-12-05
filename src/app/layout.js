@@ -14,13 +14,27 @@ export default function RootLayout({ children }) {
         <html
             lang="en"
             suppressHydrationWarning>
-            <body suppressHydrationWarning>
+            <body
+                suppressHydrationWarning
+                style={{
+                    margin: 0,
+                    minHeight: "100vh",
+                    display: "flex",
+                    flexDirection: "column",
+                }}>
                 <AppRouterCacheProvider>
                     <Header />
-                    <main>{children}</main>
+                    <main
+                        style={{
+                            flex: 1,
+                            display: "flex",
+                            flexDirection: "column",
+                        }}>
+                        {children}
+                    </main>
                     <ChatbotLauncher />
+                    <Footer />
                 </AppRouterCacheProvider>
-                <Footer />
             </body>
         </html>
     );

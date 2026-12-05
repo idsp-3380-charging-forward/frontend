@@ -12,7 +12,6 @@ import { AppBar, Box, Button, Toolbar, Typography } from "@mui/material";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-
 import Navigation from "./Navigation";
 
 export default function Header() {

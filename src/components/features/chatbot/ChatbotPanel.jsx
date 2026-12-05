@@ -160,6 +160,7 @@ export default function ChatbotPanel({ onClose }) {
                 color: "white",
                 display: "flex",
                 alignItems: "center",
+                flexShrink: 0,
                 p: 1.5,
                 borderTopLeftRadius: isExpanded ? 0 : 16,
                 borderTopRightRadius: isExpanded ? 0 : 16,
@@ -204,9 +205,7 @@ export default function ChatbotPanel({ onClose }) {
                 {isExpanded && (
                     <Typography
                         variant="caption"
-                        sx={{
-                            color: "white",
-                        }}>
+                        sx={{ color: "white" }}>
                         Personalized EV Assistant
                     </Typography>
                 )}
