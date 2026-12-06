@@ -1,17 +1,247 @@
+/* ==============================
+   Variables
+============================== */
 :root {
-    font-family: Arial, sans-serif;
-    color: var(--color-text);
+    /* Colours */
+    --color-primary: #1b4332;
+    --color-secondary: #9fcddb;
+    --color-secondary-hover: #8abdc9;
+    --color-accent: #177574;
+    --color-background: #dcebf2;
+    --color-text-area: #fbfbfb;
+    --color-border: #e0e0e0;
     --color-text: #252525;
-    --color-border: #363232;
-    --color-background: #eeeeee;
-    --card-gap: 16px;
-    --margin-medium: 10px;
-    --padding-card: 2em;
-    --card-radius: 10px;
-    --card-button-radius: 12px;
-    --card-title-size: 2rem;
+    --color-text-secondary: rgba(0, 0, 0, 0.6);
+
+    /* Spacing */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+    --spacing-section: 32px;
+
+    /* Border Radius */
+    --border-radius: 8px;
+
+    /* Typography */
+    --font-size-small: 0.875rem;
+    --font-size-body: 1rem;
+    --font-size-card-title: 1.25rem;
+    --font-size-section-title: 1.5rem;
+    --font-size-page-title: 2rem;
 }
 
+/* ==============================
+    Base Styles
+    ============================== */
+body {
+    font-family: "Poppins", "Roboto", "Arial", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+p {
+    margin: 1em 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ==============================
+   Layout
+============================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 32px 16px 80px;
+}
+
+.container > section {
+    margin-bottom: var(--spacing-section);
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+}
+
+.card__content,
+.accordion.outlined .accordion__content {
+    padding: var(--spacing-medium);
+}
+
+/* ==============================
+   Typography
+============================== */
+
+.page-title,
+.section-title {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 var(--spacing-large);
+}
+
+.page-title {
+    font-size: var(--font-size-page-title);
+}
+
+.section-title {
+    font-size: var(--font-size-section-title);
+}
+
+.overline {
+    display: block;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--teal);
+}
+
+.body-text {
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+}
+
+.body-text--small {
+    font-size: 0.875rem;
+    line-height: 1.43;
+    letter-spacing: 0.01071em;
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.bold {
+    font-weight: 800;
+}
+
+/* ==============================
+Breadcrumbs
+============================== */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.breadcrumbs__separator {
+    color: var(--teal);
+}
+
+.breadcrumbs__current {
+    font-weight: 700;
+    color: var(--green);
+}
+
+/* ==============================
+Links
+============================== */
+
+.link {
+    color: var(--teal);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   Icons
+============================== */
+
+.icon {
+    display: block;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.icon--chevron {
+    width: 16px;
+    height: 16px;
+}
+
+.icon--arrow {
+    width: 20px;
+    height: 15px;
+}
+
+/* ==============================
+   Shared Variants
+============================== */
+
+.outlined {
+    background-color: var(--color-text-area);
+    border: 1px solid var(--color-border);
+}
+
+.solid {
+    background-color: var(--color-secondary);
+}
+
+/* ==============================
+   Shared Interactive Styles
+============================== */
+
+.button,
+.accordion__header,
+.accordion__option {
+    color: var(--color-primary);
+    cursor: pointer;
+    border: none;
+}
+
+.button,
+.accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+    padding: 16px 24px;
+    min-height: 56px;
+}
+
+.card,
+.button,
+.accordion {
+    border-radius: var(--border-radius);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+.button {
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+.button.solid:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+/* ==============================
+   Cards
+============================== */
 .c-card-container {
     display: grid;
     grid-template-rows: 1fr;
@@ -51,7 +281,7 @@
     gap: 10px;
 }
 
-img {
+.c-card img {
     width: 50vw;
     max-width: 300px;
     margin: auto 80px 30px auto;
@@ -60,5 +290,44 @@ img {
         width: 30vw;
         max-width: 250px;
         gap: 20px;
+    }
+}
+
+/* ==============================
+   Accordions
+============================== */
+
+.accordion {
+    width: 100%;
+    overflow: hidden;
+}
+
+.accordion__header,
+.accordion__option {
+    width: 100%;
+    background: transparent;
+    text-align: left;
+}
+
+.accordion__option {
+    display: block;
+    padding: 12px 24px;
+}
+
+.accordion__option:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+/* ==============================
+   Responsive Styles
+============================== */
+
+@media (min-width: 900px) {
+    .container {
+        padding: 48px 24px 80px;
+    }
+
+    .page-title {
+        font-size: 2.75rem;
     }
 }
