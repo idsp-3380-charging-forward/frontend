@@ -2,8 +2,6 @@
    Variables
 ============================== */
 :root {
-    
-
     /* Colours */
     --color-primary: #1b4332;
     --color-secondary: #9fcddb;
@@ -249,58 +247,73 @@ Links
    Cards
 ============================== */
 
-
 .content-card__container {
     display: grid;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-large);
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-large);
-    margin-bottom: var(--spacing-medium);
-        @media screen and (max-width: 1200px) {
+    gap: var(--spacing-medium);
+    @media screen and (max-width: 817px) {
         grid-template-columns: 1fr;
-}
+    }
 }
 
 .content-card {
+    height: 100%;
     color: #656565;
     column-gap: var(--spacing-medium);
-    line-height: var(--line-height-xtra-small);
-    padding: var(--spacing-medium);
     border-radius: 16px;
-    display: grid;
-    grid-template-columns: 1fr 3fr;
+    margin-bottom: var(--spacing-large);
+    padding: var(--spacing-small) var(--spacing-medium)
+        var(--spacing-small) var(--spacing-medium);
+    display: flex;
+    flex-grow: 1;
     border: 1px solid var(--content-card-border);
     background-color: var(--color-text-area);
-    align-items: center;
+}
+
+.content-card--secondary {
+    color: var(--color-text-area);
+    background-color: var(--color-primary);
 }
 
 .text-content__title {
-    grid-column: 2;
     font-size: var(--font-size-card-title);
     color: var(--color-primary);
 }
 
-.content-card__image-container {
-    padding-bottom: 30px;
+.content-card__text-container {
     display: flex;
-    justify-content: space-around;
+    flex-direction: column;
+}
+
+.content-card__image-container {
+    display: flex;
+    align-items: center;
 }
 
 .content-card__image {
-    width: 130px;
-    @media screen and (max-width: 1200px) {
-        width: 160px;
-    }
+    width: 75px;
+}
+
+.content-card__button-container {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
 }
 
 .content-card__button {
-    margin-top: var(--spacing-medium);
-    grid-column: 2;
     text-decoration: none;
-    width: "100%";
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-medium);
+    padding-bottom: var(--spacing-small);
     color: var(--color-accent);
     font-weight: bold;
+}
+
+.content-card__button--primary {
+    justify-content: space-between;
 }
 
 .content-card__button:hover {
