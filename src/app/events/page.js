@@ -23,6 +23,8 @@ export default function EventsPage() {
                 }}
             />
 
+    return (
+        <div className="container">
             {/* Breadcrumbs */}
             <div className="container">
                 <nav
