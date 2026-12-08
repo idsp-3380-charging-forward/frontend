@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import {
+    KeyboardArrowDown as KeyboardArrowDownIcon,
+    KeyboardArrowRight as KeyboardArrowRightIcon,
+} from "@mui/icons-material";
 
 export default function Accordion({
     title,
@@ -11,7 +15,7 @@ export default function Accordion({
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
-        <div className={`accordion ${variant}`}>
+        <div className={`accordion accordion--${variant}`}>
             <button
                 type="button"
                 className="accordion__header"
@@ -19,15 +23,9 @@ export default function Accordion({
                 onClick={() => setIsExpanded(!isExpanded)}>
                 <span>{title}</span>
 
-                <img
-                    src={
-                        isExpanded ?
-                            "/icons/chevron-down.svg"
-                        :   "/icons/chevron-right.svg"
-                    }
-                    className="icon icon--chevron"
-                    alt=""
-                />
+                {isExpanded ?
+                    <KeyboardArrowDownIcon className="icon icon--chevron" />
+                :   <KeyboardArrowRightIcon className="icon icon--chevron" />}
             </button>
 
             {isExpanded && (

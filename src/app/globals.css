@@ -1,6 +1,7 @@
 /* ==============================
    Variables
 ============================== */
+
 :root {
     /* Colours */
     --color-primary: #1b4332;
@@ -30,17 +31,20 @@
     --font-size-card-title: 1.25rem;
     --font-size-section-title: 1.5rem;
     --font-size-page-title: 2rem;
-    --line-height-xtra-small: 1.43;
-    --line-height-small: 1.6;
 }
 
 /* ==============================
-    Base Styles
-    ============================== */
+   Base Styles
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: "Poppins", "Roboto", "Arial", sans-serif;
     margin: 0;
     padding: 0;
+    color: var(--color-text);
     background-color: var(--color-background);
 }
 
@@ -55,13 +59,9 @@ p {
     margin: 1em 0;
 }
 
-* {
-    box-sizing: border-box;
-}
-
 /* ==============================
    Layout
-============================== */
+
 .container {
     width: 100%;
     max-width: 1200px;
@@ -77,11 +77,6 @@ p {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-medium);
-}
-
-.card__content,
-.accordion.outlined .accordion__content {
-    padding: var(--spacing-medium);
 }
 
 /* ==============================
@@ -108,8 +103,8 @@ p {
     font-weight: 700;
     font-size: 0.75rem;
     letter-spacing: 1px;
-    margin-bottom: 8px;
-    color: var(--teal);
+    margin-bottom: var(--spacing-small);
+    color: var(--color-accent);
 }
 
 .body-text {
@@ -118,7 +113,7 @@ p {
 }
 
 .body-text--small {
-    font-size: 0.875rem;
+    font-size: var(--font-size-small);
     line-height: 1.43;
     letter-spacing: 0.01071em;
 }
@@ -132,32 +127,34 @@ p {
 }
 
 /* ==============================
-Breadcrumbs
+   Breadcrumbs
 ============================== */
 
 .breadcrumbs {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: var(--spacing-small);
+    margin-bottom: var(--spacing-large);
 }
 
 .breadcrumbs__separator {
-    color: var(--teal);
+    color: var(--color-accent);
 }
 
 .breadcrumbs__current {
     font-weight: 700;
-    color: var(--green);
-}
-
-/* ==============================
-Links
-============================== */
 
 .link {
     color: var(--teal);
+    color: var(--color-primary);
+}
+
+/* ==============================
+   Links
+
+.link {
+    color: var(--color-accent);
     text-decoration: none;
     font-weight: 500;
 }
@@ -174,21 +171,6 @@ Links
     display: block;
     flex-shrink: 0;
     margin: 0;
-}
-
-.icon--chevron {
-    width: 16px;
-    height: 16px;
-}
-
-.icon--arrow {
-    width: 20px;
-    height: 15px;
-}
-
-/* ==============================
-   Shared Variants
-============================== */
 
 .outlined {
     background-color: var(--color-text-area);
@@ -201,7 +183,6 @@ Links
 
 /* ==============================
    Shared Interactive Styles
-============================== */
 
 .button,
 .accordion__header,
@@ -213,6 +194,18 @@ Links
 
 .button,
 .accordion__header {
+    color: var(--color-primary);
+}
+
+.icon.icon--chevron,
+.icon.icon--arrow {
+    font-size: 24px;
+}
+
+/* ==============================
+   Buttons
+
+.button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -220,19 +213,6 @@ Links
     font-weight: 700;
     font-size: var(--font-size-body);
     line-height: 1.5;
-    padding: 16px 24px;
-    min-height: 56px;
-}
-
-.card,
-.button,
-.accordion {
-    border-radius: var(--border-radius);
-}
-
-/* ==============================
-   Buttons
-============================== */
 
 .button {
     text-decoration: none;
@@ -240,6 +220,25 @@ Links
 }
 
 .button.solid:hover {
+    padding: var(--spacing-medium) var(--spacing-large);
+    min-height: 56px;
+    color: var(--color-primary);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+.button:visited {
+    color: var(--color-primary);
+}
+
+.button.button--secondary {
+    background-color: var(--color-secondary);
+}
+
+.button.button--secondary:hover {
     background-color: var(--color-secondary-hover);
 }
 
@@ -328,18 +327,46 @@ Links
 .accordion {
     width: 100%;
     overflow: hidden;
+    border-radius: var(--border-radius);
+    padding: var(--spacing-medium);
 }
 
-.accordion__header,
-.accordion__option {
+.accordion--outlined {
+    background-color: var(--color-text-area);
+    border: 1px solid var(--color-border);
+}
+
+.accordion--solid {
+    background-color: var(--color-secondary);
+}
+
+.accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
+    min-height: 24px;
     width: 100%;
     background: transparent;
     text-align: left;
+    color: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    padding: 0;
 }
 
 .accordion__option {
     display: block;
-    padding: 12px 24px;
+    width: 100%;
+    background: transparent;
+    text-align: left;
+    color: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    padding: 12px var(--spacing-large);
 }
 
 .accordion__option:hover {
